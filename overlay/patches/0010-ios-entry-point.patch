@@ -12,8 +12,8 @@ diff --git a/port/src/main.c b/port/src/main.c
 index 52d3fdc46..35d445301 100644
 --- a/port/src/main.c
 +++ b/port/src/main.c
-@@ -214,7 +214,20 @@ static void mainApplySettingsRevision(void)
- 	g_SettingsRevision = SETTINGS_REVISION;
+@@ -251,7 +251,20 @@ static void mainMoveOldServer(const char *key)
+ 	}
  }
  
 +#ifdef PLATFORM_IOS

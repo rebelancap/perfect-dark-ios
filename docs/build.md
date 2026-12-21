@@ -2338,6 +2338,15 @@ merged 10 and six needed hands (D-103).
   `stereo_frame_gun > 0` (first person) before judging, as `vision3d-stereo-verify.sh`
   does.
 
+## Pin bump a8c2ab2d7 -> a446dc339 (v3.15.2, 1.0.9)
+
+Five commits. 0063 dropped (absorbed), 0010 rebased (context only: upstream put
+`mainMoveOldServer()` right above `main()`). The servers moved from texturepacks.art to
+dabdavis.com; every existing pd.ini names the old host, and upstream rewrites
+`Mod.GhostServer` / `Net.LobbyServer` by value at each start, inside what is our
+`pdEngineMain()`. Lobby rooms are per build (`VERSION_HASH`), so players on an older
+release do not see rooms made by this one.
+
 ## Traps earned (Online on iOS, 1.0.4)
 
 Online round 2 (D-105, D-106, M-056). Played on lane 3 against the macOS clang oracle.
@@ -2376,7 +2385,8 @@ Online round 2 (D-105, D-106, M-056). Played on lane 3 against the macOS clang o
   not found from a phone on 27100.
 - **visionOS does not background** a window when another app opens (the shared space);
   `sceneWillResignActive` did not fire. The background test is an iPhone test.
-- **Ghost/lobby account name of 15 characters** came back 14 after a restart (0063).
+- **Ghost/lobby account name of 15 characters** came back 14 after a restart (overlay 0063;
+  upstream has the same fix since v3.15.2, so the patch is gone).
 
 ## Multicast entitlement (`PD_MULTICAST=1`, D-106)
 
