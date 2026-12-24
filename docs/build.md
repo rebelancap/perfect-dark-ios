@@ -2338,6 +2338,12 @@ merged 10 and six needed hands (D-103).
   `stereo_frame_gun > 0` (first person) before judging, as `vision3d-stereo-verify.sh`
   does.
 
+## Pin bump a446dc339 -> dcdba8d62 (v3.15.3, 1.0.10)
+
+One upstream commit, the desktop self-updater (`Mod.AutoUpdate`): off on iOS and visionOS, because it
+needs `PD_RELEASE_BUILD` and sits behind `updateIsAvailable()`, which 0041 makes false. The overlay
+applies unchanged.
+
 ## Pin bump a8c2ab2d7 -> a446dc339 (v3.15.2, 1.0.9)
 
 Five commits. 0063 dropped (absorbed), 0010 rebased (context only: upstream put
@@ -2346,6 +2352,10 @@ dabdavis.com; every existing pd.ini names the old host, and upstream rewrites
 `Mod.GhostServer` / `Net.LobbyServer` by value at each start, inside what is our
 `pdEngineMain()`. Lobby rooms are per build (`VERSION_HASH`), so players on an older
 release do not see rooms made by this one.
+
+**`sim-validate.sh` can lose its FIRE tap to a menu** (`hit=menu`). The file-select menu opens by
+itself around frame 265-307 of an Institute boot; the check starts wherever its 2 s poll lands. Read
+`frames=` in the log: above about 230 it is this race. Run again on a quiet host with `--no-build`.
 
 ## Traps earned (Online on iOS, 1.0.4)
 
